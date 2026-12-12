@@ -240,7 +240,7 @@ async def search_supabase(analysis: QueryAnalysis, limit: int, embedder: Embedde
     url, secret = settings.supabase_url.rstrip("/"), settings.supabase_secret_key
     if not url or not secret:
         return None
-    headers = {"apikey": secret, "Authorization": f"Bearer {secret}", "Content-Type": "application/json"}
+    headers = {"apikey": secret, "Content-Type": "application/json"}
     lexical_query = " or ".join(dict.fromkeys(analysis.lexical_terms[:24])) or analysis.original
     info = {"lexical": True, "semantic": False}
     try:

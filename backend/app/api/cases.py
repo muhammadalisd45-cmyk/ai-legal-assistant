@@ -94,7 +94,9 @@ async def update_case(case_id: str, payload: CaseUpdate, user: CurrentUser = Dep
 @router.post("/{case_id}/messages", response_model=MessageOut, status_code=201)
 async def add_message(case_id: str, payload: MessageCreate, user: CurrentUser = Depends(get_current_user)) -> MessageOut:
     try:
-        row = await get_repository().add_message(user, case_id[:64], payload.model_dump())
+        message_data = payload.model_dump()
+        message_data["role"] = "citizen"
+        row = await get_repository().add_message(user, case_id[:64], message_data)
     except LookupError as exc:
         raise _not_found() from exc
     return MessageOut(**row)

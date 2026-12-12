@@ -189,4 +189,4 @@ def test_storage_bucket_is_private_and_folder_scoped():
     sql = _sql()
     assert "'case-documents', 'case-documents', false" in sql
     assert "(storage.foldername(name))[1] = auth.uid()::text" in sql
-    assert "role in ('citizen', 'assistant')" in sql  # citizens cannot forge system messages
+    assert "role = 'citizen'" in sql  # authenticated users cannot forge assistant messages

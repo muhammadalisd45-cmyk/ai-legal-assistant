@@ -99,11 +99,22 @@ def test_messages(client):
     first = client.post(f"{CASES}/{case['id']}/messages", json={"content": "Notice received today", "language": "en"},
                         headers=headers)
     assert first.status_code == 201
-    client.post(f"{CASES}/{case['id']}/messages", json={"role": "assistant", "content": "Noted."}, headers=headers)
+    forged_assistant = client.post(
+        f"{CASES}/{case['id']}/messages",
+        json={"role": "assistant", "content": "Noted."},
+        headers=headers,
+    )
+    assert forged_assistant.status_code == 422
+
+    forged_system = client.post(
+        f"{CASES}/{case['id']}/messages",
+        json={"role": "system", "content": "x"},
+        headers=headers,
+    )
+    assert forged_system.status_code == 422
+
     messages = client.get(f"{CASES}/{case['id']}/messages", headers=headers).json()
-    assert [m["role"] for m in messages] == ["citizen", "assistant"]
-    assert client.post(f"{CASES}/{case['id']}/messages", json={"role": "system", "content": "x"},
-                       headers=headers).status_code == 422
+    assert [m["role"] for m in messages] == ["citizen"]
 
 
 # ---------------- documents ----------------

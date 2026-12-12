@@ -94,7 +94,7 @@ class SupabaseRest:
 
     def __init__(self, url: str, secret: str, client: httpx.Client | None = None):
         self.base = url.rstrip("/") + "/rest/v1"
-        self.headers = {"apikey": secret, "Authorization": f"Bearer {secret}", "Content-Type": "application/json"}
+        self.headers = {"apikey": secret, "Content-Type": "application/json"}
         self.client = client or httpx.Client(timeout=120)
 
     def select_all(self, table: str, columns: Iterable[str], order: str) -> list[dict]:

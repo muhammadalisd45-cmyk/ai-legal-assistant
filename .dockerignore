@@ -9,3 +9,7 @@ backend/data
 backend/uploads
 backend/.cache
 .git
+**/*.bak
+**/*.pre-*.bak
+**/*~
+**/*.tmp

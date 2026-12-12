@@ -85,7 +85,6 @@ class CaseList(BaseModel):
 
 class MessageCreate(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    role: Literal["citizen", "assistant"] = "citizen"
     content: str = Field(min_length=1, max_length=8000)
     language: CaseLanguage = "en"
     metadata: dict[str, Any] = Field(default_factory=dict)

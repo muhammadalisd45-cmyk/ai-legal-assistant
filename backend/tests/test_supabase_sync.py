@@ -77,6 +77,14 @@ def test_unchanged_corpus_publishes_nothing():
     assert len(plan_publish(rows, {r["chunk_id"]: r for r in rows}, {"PB-001"}, {"PB-001"}, full=True).upsert) == 5
 
 
+def test_secret_key_uses_apikey_header_without_bearer_authorization():
+    fake = FakeSupabase()
+    client = httpx.Client(transport=httpx.MockTransport(fake.handler))
+    api = SupabaseRest("https://example.supabase.co", "sb_secret_test_key", client)
+
+    assert api.headers["apikey"] == "sb_secret_test_key"
+    assert "authorization" not in {key.lower() for key in api.headers}
+
 def test_select_all_pages_through_large_tables():
     fake = FakeSupabase([chunk(f"c{i:05d}", content=str(i)) for i in range(2500)])
     api = SupabaseRest("https://example.supabase.co", "secret", httpx.Client(transport=httpx.MockTransport(fake.handler)))
